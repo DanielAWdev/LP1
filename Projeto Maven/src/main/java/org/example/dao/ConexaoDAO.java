@@ -11,7 +11,7 @@ public class ConexaoDAO {
 	private static final String SERVIDOR = "localhost";
 	private static final String PORTA = "3306";
 	private static final String USUARIO = "root";
-	private static final String SENHA = "1930FOXabc@";
+	private static final String SENHA = "senha";
 
 	// Conectar a um banco específico
 	public static Connection conectar(String banco) {
