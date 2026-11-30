@@ -11,7 +11,7 @@ public class ConexaoDAO {
 	private static final String SERVIDOR = "localhost";
 	private static final String PORTA = "3306";
 	private static final String USUARIO = "root";
-	private static final String SENHA = "";
+	private static final String SENHA = "1930FOXabc@";
 
 	// Conectar a um banco específico
 	public static Connection conectar(String banco) {
@@ -38,18 +38,31 @@ public class ConexaoDAO {
 		}
 	}
 
-	// Banco principal
-	public static Connection conectarMegaBrain() {
-		return conectar("megabrain_db");
+	//Acessorio
+	public static Connection conectarAcessorio() {
+		return conectar("acessorios_db");
 	}
 
-	// Banco de testes
-	public static Connection conectarTestes() {
-		return conectar("megabrain_testes");
+	//Bicicleta
+	public static Connection conectarBicicleta() {
+		return conectar("bicicletas_db");
 	}
 
-	// Outro banco
-	public static Connection conectarOutroBanco() {
-		return conectar("outro_banco");
+	//Cabelo
+	public static Connection conectarCabelo() {
+		return conectar("cabelos_db");
+	}
+
+	//Calçado
+	public static Connection conectarCalcado() {
+		return conectar("calcados_db");
+	}
+	//Capacete
+	public static Connection conectarCapacete() {
+		return conectar("capacetes-db");
+	}
+	//Ciclista
+	public static Connection conectarCiclista() {
+		return conectar("ciclistas_db");
 	}
 }
