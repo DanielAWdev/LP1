@@ -1,14 +1,19 @@
+
 package org.example.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+
 import org.example.App;
+import org.example.dao.BicicletaDAO;
 import org.example.entity.Bicicleta;
-import org.example.entity.*;
+
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class BicicletaController {
+
     @FXML private TextField txtMarca;
     @FXML private TextField txtMarcha;
     @FXML private TextField txtVelocidade;
@@ -16,8 +21,11 @@ public class BicicletaController {
     @FXML private TextField txtPeso;
     @FXML private Label lblResultado;
 
+    private final BicicletaDAO dao = new BicicletaDAO();
+
     @FXML
     private void cadastrarBicicleta() {
+
         try {
             Bicicleta b = new Bicicleta(
                     txtMarca.getText(),
@@ -26,10 +34,21 @@ public class BicicletaController {
                     txtTipo.getText(),
                     Double.parseDouble(txtPeso.getText())
             );
-            lblResultado.setText(String.format("Bicicleta %s (%s) - %.1f kg",
-                    b.getMarca(), b.getTipo(), b.getPeso()));
-        } catch(Exception e) {
-            lblResultado.setText("Erro nos dados informados.");
+
+            dao.inserir(b);
+
+            lblResultado.setText(
+                    "Bicicleta cadastrada com sucesso!"
+            );
+
+        } catch (NumberFormatException e) {
+
+            lblResultado.setText("Verifique os valores numéricos.");
+
+        } catch (SQLException e) {
+
+            e.printStackTrace();
+            lblResultado.setText("Erro ao salvar no banco.");
         }
     }
 

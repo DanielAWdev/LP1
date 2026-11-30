@@ -1,19 +1,25 @@
+
 package org.example.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import org.example.App;
+import org.example.dao.CalcadoDAO;
 import org.example.entity.Calcado;
-import org.example.entity.*;
+
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class CalcadoController {
+
     @FXML private TextField txtModelo;
     @FXML private TextField txtNumeracao;
     @FXML private TextField txtPreco;
     @FXML private TextField txtCor;
     @FXML private Label lblResultado;
+
+    private final CalcadoDAO dao = new CalcadoDAO();
 
     @FXML
     private void cadastrarCalcado() {
@@ -24,12 +30,26 @@ public class CalcadoController {
                     Double.parseDouble(txtPreco.getText()),
                     txtCor.getText()
             );
-            lblResultado.setText(String.format("Calçado: %s, Tamanho %d - R$ %.2f",
-                    calcado.getModelo(), calcado.getNumeracao(), calcado.getPreco()));
-        } catch (Exception e) {
-            lblResultado.setText("Erro nos dados informados.");
+
+            dao.inserir(calcado);
+
+            lblResultado.setText("Calçado cadastrado com sucesso!");
+
+            txtModelo.clear();
+            txtNumeracao.clear();
+            txtPreco.clear();
+            txtCor.clear();
+
+        } catch (NumberFormatException e) {
+            lblResultado.setText("Verifique numeração e preço.");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            lblResultado.setText("Erro ao salvar calçado.");
         }
     }
 
-    @FXML private void voltar() throws IOException { App.setRoot("primary"); }
+    @FXML
+    private void voltar() throws IOException {
+        App.setRoot("primary");
+    }
 }

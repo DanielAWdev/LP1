@@ -1,18 +1,24 @@
+
 package org.example.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import org.example.App;
+import org.example.dao.CiclistaDAO;
 import org.example.entity.Ciclista;
-import org.example.entity.*;
+
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class CiclistaController {
+
     @FXML private TextField txtNome;
     @FXML private TextField txtIdade;
     @FXML private TextField txtQuilometragem;
     @FXML private Label lblResultado;
+
+    private final CiclistaDAO dao = new CiclistaDAO();
 
     @FXML
     private void cadastrarCiclista() {
@@ -22,11 +28,25 @@ public class CiclistaController {
                     Integer.parseInt(txtIdade.getText()),
                     Double.parseDouble(txtQuilometragem.getText())
             );
-            lblResultado.setText(String.format("Ciclista: %s, %d anos (%.1f km)", c.getNome(), c.getIdade(), c.getQuilometragemTotal()));
-        } catch(Exception e) {
-            lblResultado.setText("Erro nos dados informados.");
+
+            dao.inserir(c);
+
+            lblResultado.setText("Ciclista cadastrado com sucesso!");
+
+            txtNome.clear();
+            txtIdade.clear();
+            txtQuilometragem.clear();
+
+        } catch (NumberFormatException e) {
+            lblResultado.setText("Informe idade e quilometragem válidas.");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            lblResultado.setText("Erro ao salvar ciclista.");
         }
     }
 
-    @FXML private void voltar() throws IOException { App.setRoot("primary"); }
+    @FXML
+    private void voltar() throws IOException {
+        App.setRoot("primary");
+    }
 }
