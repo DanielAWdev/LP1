@@ -1,0 +1,59 @@
+CREATE DATABASE IF NOT EXISTS `acessorios_db`;
+USE `acessorios_db`;
+CREATE TABLE IF NOT EXISTS `acessorio` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `nome` VARCHAR(150) NOT NULL,
+  `material` VARCHAR(150) NOT NULL,
+  `preco` DECIMAL(10,2) NOT NULL
+);
+
+CREATE DATABASE IF NOT EXISTS `bicicletas_db`;
+USE `bicicletas_db`;
+CREATE TABLE IF NOT EXISTS `bicicleta` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `marca` VARCHAR(150) NOT NULL,
+  `marcha` INT NOT NULL,
+  `velocidade` DECIMAL(10,2) NOT NULL,
+  `tipo` VARCHAR(150) NOT NULL,
+  `peso` DECIMAL(10,2) NOT NULL
+);
+
+CREATE DATABASE IF NOT EXISTS `cabelos_db`;
+USE `cabelos_db`;
+CREATE TABLE IF NOT EXISTS `cabelo` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `cor` VARCHAR(150) NOT NULL,
+  `comprimento` DECIMAL(10,2) NOT NULL,
+  `estilo` VARCHAR(150) NOT NULL,
+  `tipo` VARCHAR(150) NOT NULL,
+  `textura` VARCHAR(150) NOT NULL
+);
+
+CREATE DATABASE IF NOT EXISTS `calcados_db`;
+USE `calcados_db`;
+CREATE TABLE IF NOT EXISTS `calcado` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `modelo` VARCHAR(150) NOT NULL,
+  `numeracao` INT NOT NULL,
+  `preco` DECIMAL(10,2) NOT NULL,
+  `cor` VARCHAR(150) NOT NULL
+);
+
+CREATE DATABASE IF NOT EXISTS `capacetes_db`;
+USE `capacetes_db`;
+CREATE TABLE IF NOT EXISTS `capacete` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `marca` VARCHAR(150) NOT NULL,
+  `tamanho` VARCHAR(150) NOT NULL,
+  `comVisor` BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+CREATE DATABASE IF NOT EXISTS `ciclistas_db`;
+USE `ciclistas_db`;
+CREATE TABLE IF NOT EXISTS `ciclista` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `nome` VARCHAR(150) NOT NULL,
+  `idade` INT NOT NULL,
+  `quilometragemTotal` DECIMAL(10,2) NOT NULL
+);
+
