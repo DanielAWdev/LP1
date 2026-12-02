@@ -45,6 +45,7 @@ public class CabeloDAO {
 
             while (rs.next()) {
                 lista.add(new Cabelo(
+                        rs.getInt("id"),
                         rs.getString("cor"),
                         rs.getDouble("comprimento"),
                         rs.getString("estilo"),

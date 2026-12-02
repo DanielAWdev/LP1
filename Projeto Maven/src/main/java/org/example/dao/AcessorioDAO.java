@@ -43,7 +43,8 @@ public class AcessorioDAO {
 
             while (rs.next()) {
                 lista.add(new Acessorio(
-                        rs.getString("nome"),
+                        rs.getInt("id"),
+                       rs.getString("nome"),
                         rs.getString("material"),
                         rs.getDouble("preco")
                 ));

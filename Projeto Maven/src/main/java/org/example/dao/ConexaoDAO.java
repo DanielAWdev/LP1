@@ -42,24 +42,21 @@ public class ConexaoDAO {
 	public static Connection conectarAcessorio() {
 		return conectar("acessorios_db");
 	}
-
 	//Bicicleta
 	public static Connection conectarBicicleta() {
 		return conectar("bicicletas_db");
 	}
-
 	//Cabelo
 	public static Connection conectarCabelo() {
 		return conectar("cabelos_db");
 	}
-
 	//Calçado
 	public static Connection conectarCalcado() {
 		return conectar("calcados_db");
 	}
 	//Capacete
 	public static Connection conectarCapacete() {
-		return conectar("capacetes-db");
+		return conectar("capacetes_db");
 	}
 	//Ciclista
 	public static Connection conectarCiclista() {

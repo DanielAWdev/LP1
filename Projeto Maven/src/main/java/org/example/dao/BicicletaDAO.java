@@ -45,6 +45,7 @@ public class BicicletaDAO {
 
             while (rs.next()) {
                 lista.add(new Bicicleta(
+                        rs.getInt("id"),
                         rs.getString("marca"),
                         rs.getInt("marcha"),
                         rs.getDouble("velocidade"),

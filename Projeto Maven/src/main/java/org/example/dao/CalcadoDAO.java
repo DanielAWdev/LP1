@@ -44,6 +44,7 @@ public class CalcadoDAO {
 
             while (rs.next()) {
                 lista.add(new Calcado(
+                        rs.getInt("id"),
                         rs.getString("modelo"),
                         rs.getInt("numeracao"),
                         rs.getDouble("preco"),

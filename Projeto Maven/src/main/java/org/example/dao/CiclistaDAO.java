@@ -43,6 +43,7 @@ public class CiclistaDAO {
 
             while (rs.next()) {
                 lista.add(new Ciclista(
+                        rs.getInt("id"),
                         rs.getString("nome"),
                         rs.getInt("idade"),
                         rs.getDouble("quilometragemTotal")
