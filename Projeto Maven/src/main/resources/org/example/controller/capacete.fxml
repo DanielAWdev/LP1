@@ -1,22 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
-
-<VBox alignment="CENTER" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.CapaceteController">
-    <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
-    <children>
-        <Label text="Cadastro de Capacete"><font><Font name="System Bold" size="18.0" /></font></Label>
-        <TextField fx:id="txtMarca" promptText="Marca" />
-        <TextField fx:id="txtTamanho" promptText="Tamanho (P, M, G)" />
-        <CheckBox fx:id="chkVisor" text="Possui Visor?" />
-        <Button mnemonicParsing="false" onAction="#cadastrarCapacete" text="Cadastrar Capacete" />
-        <Label fx:id="lblResultado" text="" />
-        <Button mnemonicParsing="false" onAction="#voltar" text="Voltar ao Menu" />
-    </children>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="10" prefWidth="900" prefHeight="650" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.CapaceteController">
+ <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+ <children>
+  <Label text="Cadastro de Capacete" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+  <GridPane hgap="8" vgap="8">
+   <children>
+    <Label text="Marca" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtMarca" promptText="Marca" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    <Label text="Tamanho" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtTamanho" promptText="Tamanho" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    <Label text="Possui visor" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+    <CheckBox fx:id="chkVisor" text="Sim" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+   </children>
+  </GridPane>
+  <HBox spacing="8">
+   <Button text="Cadastrar" onAction="#cadastrar"/><Button text="Editar" onAction="#editar"/><Button text="Excluir" onAction="#excluir"/><Button text="Limpar" onAction="#limpar"/><Button text="Atualizar lista" onAction="#atualizar"/>
+  </HBox>
+  <Label fx:id="lblResultado"/>
+  <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+   <columns><TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+    <TableColumn fx:id="colMarca" text="Marca" prefWidth="140"/>
+    <TableColumn fx:id="colTamanho" text="Tamanho" prefWidth="140"/>
+    <TableColumn fx:id="colComVisor" text="Possui visor" prefWidth="140"/>
+   </columns>
+  </TableView>
+  <Button text="Voltar ao Menu" onAction="#voltar"/>
+ </children>
 </VBox>

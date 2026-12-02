@@ -1,29 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
-
-<VBox alignment="CENTER" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.BicicletaController">
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="10" prefWidth="900" prefHeight="650" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.BicicletaController">
+ <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+ <children>
+  <Label text="Cadastro de Bicicleta" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+  <GridPane hgap="8" vgap="8">
    <children>
-      <Label text="Cadastro de Bicicleta">
-         <font>
-            <Font name="System Bold" size="18.0" />
-         </font>
-      </Label>
-      <TextField fx:id="txtMarca" promptText="Marca (ex: Caloi)" />
-      <TextField fx:id="txtMarcha" promptText="Número de marchas" />
-      <TextField fx:id="txtVelocidade" promptText="Velocidade (km/h)" />
-      <TextField fx:id="txtTipo" promptText="Tipo (ex: Mountain Bike)" />
-      <TextField fx:id="txtPeso" promptText="Peso (kg)" />
-      <Button mnemonicParsing="false" onAction="#cadastrarBicicleta" text="Cadastrar Bicicleta" />
-      <Label fx:id="lblResultado" text="" />
-      <Button mnemonicParsing="false" onAction="#voltar" text="Voltar ao Menu" />
+    <Label text="Marca" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtMarca" promptText="Marca" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    <Label text="Marchas" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtMarcha" promptText="Marchas" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    <Label text="Velocidade" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtVelocidade" promptText="Velocidade" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    <Label text="Tipo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtTipo" promptText="Tipo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    <Label text="Peso" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtPeso" promptText="Peso" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
    </children>
+  </GridPane>
+  <HBox spacing="8">
+   <Button text="Cadastrar" onAction="#cadastrar"/><Button text="Editar" onAction="#editar"/><Button text="Excluir" onAction="#excluir"/><Button text="Limpar" onAction="#limpar"/><Button text="Atualizar lista" onAction="#atualizar"/>
+  </HBox>
+  <Label fx:id="lblResultado"/>
+  <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+   <columns><TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+    <TableColumn fx:id="colMarca" text="Marca" prefWidth="140"/>
+    <TableColumn fx:id="colMarcha" text="Marchas" prefWidth="140"/>
+    <TableColumn fx:id="colVelocidade" text="Velocidade" prefWidth="140"/>
+    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="140"/>
+    <TableColumn fx:id="colPeso" text="Peso" prefWidth="140"/>
+   </columns>
+  </TableView>
+  <Button text="Voltar ao Menu" onAction="#voltar"/>
+ </children>
 </VBox>

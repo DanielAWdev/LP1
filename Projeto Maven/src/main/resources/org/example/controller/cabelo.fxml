@@ -1,23 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
-
-<VBox alignment="CENTER" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.CabeloController">
-    <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
-    <children>
-        <Label text="Cadastro de Cabelo"><font><Font name="System Bold" size="18.0" /></font></Label>
-        <TextField fx:id="txtCor" promptText="Cor" />
-        <TextField fx:id="txtComprimento" promptText="Comprimento (cm)" />
-        <TextField fx:id="txtEstilo" promptText="Estilo" />
-        <TextField fx:id="txtTipo" promptText="Tipo" />
-        <TextField fx:id="txtTextura" promptText="Textura" />
-        <Button mnemonicParsing="false" onAction="#cadastrarCabelo" text="Cadastrar Cabelo" />
-        <Label fx:id="lblResultado" text="" />
-        <Button mnemonicParsing="false" onAction="#voltar" text="Voltar ao Menu" />
-    </children>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="10" prefWidth="900" prefHeight="650" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.CabeloController">
+ <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+ <children>
+  <Label text="Cadastro de Cabelo" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+  <GridPane hgap="8" vgap="8">
+   <children>
+    <Label text="Cor" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtCor" promptText="Cor" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    <Label text="Comprimento" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtComprimento" promptText="Comprimento" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    <Label text="Estilo" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtEstilo" promptText="Estilo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    <Label text="Tipo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtTipo" promptText="Tipo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    <Label text="Textura" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtTextura" promptText="Textura" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+   </children>
+  </GridPane>
+  <HBox spacing="8">
+   <Button text="Cadastrar" onAction="#cadastrar"/><Button text="Editar" onAction="#editar"/><Button text="Excluir" onAction="#excluir"/><Button text="Limpar" onAction="#limpar"/><Button text="Atualizar lista" onAction="#atualizar"/>
+  </HBox>
+  <Label fx:id="lblResultado"/>
+  <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+   <columns><TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+    <TableColumn fx:id="colCor" text="Cor" prefWidth="140"/>
+    <TableColumn fx:id="colComprimento" text="Comprimento" prefWidth="140"/>
+    <TableColumn fx:id="colEstilo" text="Estilo" prefWidth="140"/>
+    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="140"/>
+    <TableColumn fx:id="colTextura" text="Textura" prefWidth="140"/>
+   </columns>
+  </TableView>
+  <Button text="Voltar ao Menu" onAction="#voltar"/>
+ </children>
 </VBox>

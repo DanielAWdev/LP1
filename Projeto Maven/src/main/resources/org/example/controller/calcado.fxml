@@ -1,22 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
-
-<VBox alignment="CENTER" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.CalcadoController">
-   <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="10" prefWidth="900" prefHeight="650" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.CalcadoController">
+ <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+ <children>
+  <Label text="Cadastro de Calcado" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+  <GridPane hgap="8" vgap="8">
    <children>
-      <Label text="Cadastro de Calçado"><font><Font name="System Bold" size="18.0" /></font></Label>
-      <TextField fx:id="txtModelo" promptText="Modelo" />
-      <TextField fx:id="txtNumeracao" promptText="Numeração (ex: 41)" />
-      <TextField fx:id="txtPreco" promptText="Preço (R$)" />
-      <TextField fx:id="txtCor" promptText="Cor" />
-      <Button mnemonicParsing="false" onAction="#cadastrarCalcado" text="Cadastrar Calçado" />
-      <Label fx:id="lblResultado" text="" />
-      <Button mnemonicParsing="false" onAction="#voltar" text="Voltar ao Menu" />
+    <Label text="Modelo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtModelo" promptText="Modelo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    <Label text="Numeração" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtNumeracao" promptText="Numeração" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    <Label text="Preço" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtPreco" promptText="Preço" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    <Label text="Cor" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtCor" promptText="Cor" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
    </children>
+  </GridPane>
+  <HBox spacing="8">
+   <Button text="Cadastrar" onAction="#cadastrar"/><Button text="Editar" onAction="#editar"/><Button text="Excluir" onAction="#excluir"/><Button text="Limpar" onAction="#limpar"/><Button text="Atualizar lista" onAction="#atualizar"/>
+  </HBox>
+  <Label fx:id="lblResultado"/>
+  <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+   <columns><TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+    <TableColumn fx:id="colModelo" text="Modelo" prefWidth="140"/>
+    <TableColumn fx:id="colNumeracao" text="Numeração" prefWidth="140"/>
+    <TableColumn fx:id="colPreco" text="Preço" prefWidth="140"/>
+    <TableColumn fx:id="colCor" text="Cor" prefWidth="140"/>
+   </columns>
+  </TableView>
+  <Button text="Voltar ao Menu" onAction="#voltar"/>
+ </children>
 </VBox>

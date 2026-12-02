@@ -1,21 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
-
-<VBox alignment="CENTER" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.CiclistaController">
-   <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="10" prefWidth="900" prefHeight="650" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.CiclistaController">
+ <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+ <children>
+  <Label text="Cadastro de Ciclista" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+  <GridPane hgap="8" vgap="8">
    <children>
-      <Label text="Cadastro de Ciclista"><font><Font name="System Bold" size="18.0" /></font></Label>
-      <TextField fx:id="txtNome" promptText="Nome" />
-      <TextField fx:id="txtIdade" promptText="Idade" />
-      <TextField fx:id="txtQuilometragem" promptText="Quilometragem Total" />
-      <Button mnemonicParsing="false" onAction="#cadastrarCiclista" text="Cadastrar Ciclista" />
-      <Label fx:id="lblResultado" text="" />
-      <Button mnemonicParsing="false" onAction="#voltar" text="Voltar ao Menu" />
+    <Label text="Nome" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtNome" promptText="Nome" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    <Label text="Idade" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtIdade" promptText="Idade" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    <Label text="Quilometragem total" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtQuilometragem" promptText="Quilometragem total" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
    </children>
+  </GridPane>
+  <HBox spacing="8">
+   <Button text="Cadastrar" onAction="#cadastrar"/><Button text="Editar" onAction="#editar"/><Button text="Excluir" onAction="#excluir"/><Button text="Limpar" onAction="#limpar"/><Button text="Atualizar lista" onAction="#atualizar"/>
+  </HBox>
+  <Label fx:id="lblResultado"/>
+  <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+   <columns><TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+    <TableColumn fx:id="colNome" text="Nome" prefWidth="140"/>
+    <TableColumn fx:id="colIdade" text="Idade" prefWidth="140"/>
+    <TableColumn fx:id="colQuilometragemTotal" text="Quilometragem total" prefWidth="140"/>
+   </columns>
+  </TableView>
+  <Button text="Voltar ao Menu" onAction="#voltar"/>
+ </children>
 </VBox>
